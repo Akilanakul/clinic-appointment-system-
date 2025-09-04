@@ -1,0 +1,33 @@
+
+datasource db {
+  provider = "sqlite"
+  url       = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Patient {
+  id           String        @id @default(cuid())
+  name         String
+  appointments Appointment[]
+}
+
+model Clinician {
+  id           String        @id @default(cuid())
+  name         String
+  appointments Appointment[]
+}
+
+model Appointment {
+  id          String    @id @default(cuid())
+  start       DateTime
+  end         DateTime
+  patient     Patient   @relation(fields: [patientId], references: [id])
+  patientId   String
+  clinician   Clinician @relation(fields: [clinicianId], references: [id])
+  clinicianId String
+
+  @@unique([clinicianId, start])
+}
